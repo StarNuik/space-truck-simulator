@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://b52twee7hvrne"]
+
+[ext_resource type="FontFile" uid="uid://cpntm7vikgoda" path="res://Sixtyfour-Regular-VariableFont_BLED,SCAN.ttf" id="1_amlv4"]
+
+[resource]
+Control/fonts/font = ExtResource("1_amlv4")

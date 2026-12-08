@@ -1,61 +1,191 @@
 [gd_scene format=3 uid="uid://5kx4w5fhmg0u"]
 
 [ext_resource type="Texture2D" uid="uid://d8uhmx6ig4gu" path="res://ship.png" id="1_fl4k8"]
+[ext_resource type="Script" uid="uid://bfdwh8om4flip" path="res://parking_spot.gd" id="1_k4unx"]
 [ext_resource type="Texture2D" uid="uid://c67ivett1jfl0" path="res://Space Background.png" id="2_icttm"]
+[ext_resource type="Texture2D" uid="uid://d1tmqdlmu4u30" path="res://icon.svg" id="3_lrm5r"]
 [ext_resource type="Texture2D" uid="uid://dlidx21oi33yr" path="res://Space Background(1).png" id="3_ubfyf"]
-[ext_resource type="FontFile" uid="uid://cpntm7vikgoda" path="res://Sixtyfour-Regular-VariableFont_BLED,SCAN.ttf" id="4_7trdo"]
+[ext_resource type="Texture2D" uid="uid://goa6ajvq5mu5" path="res://Space Background(2).png" id="3_w2jnn"]
+[ext_resource type="Script" uid="uid://txvtrtgdy6sp" path="res://player_ship.gd" id="4_ekw8u"]
+[ext_resource type="Theme" uid="uid://b52twee7hvrne" path="res://new_theme.tres" id="7_w2jnn"]
+[ext_resource type="Texture2D" uid="uid://ceepohu703kcq" path="res://circle_01.png" id="8_etn2g"]
+[ext_resource type="Script" uid="uid://b8pu28k88jhio" path="res://player_ui.gd" id="8_ff4ei"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wbm84"]
+radius = 101.00495
 
 [node name="Node2D" type="Node" unique_id=639120473]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=185088811]
 
+[node name="ParkingSpot" type="Area2D" parent="Node2D" unique_id=2039201068]
+position = Vector2(140, -193)
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_k4unx")
+default_color = Color(1, 0, 0, 1)
+half_correct_color = Color(1, 1, 0, 1)
+correct_color = Color(0, 1, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/ParkingSpot" unique_id=467852236]
+rotation = 1.5707964
+scale = Vector2(0.53579396, 0.53579396)
+texture = ExtResource("8_etn2g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/ParkingSpot" unique_id=336513461]
+shape = SubResource("CircleShape2D_wbm84")
+
+[node name="Label" type="Label" parent="Node2D/ParkingSpot" unique_id=659951417]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -68.0
+offset_right = 68.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme = ExtResource("7_w2jnn")
+text = "#1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="Node2D" unique_id=1190827446]
+position = Vector2(-180, -2)
+texture = ExtResource("3_lrm5r")
+
 [node name="Parallax" type="Node2D" parent="Node2D" unique_id=249903204]
-scale = Vector2(10, 10)
 
 [node name="Parallax2D" type="Parallax2D" parent="Node2D/Parallax" unique_id=2101398134]
-scroll_scale = Vector2(0.5, 0.5)
+scroll_scale = Vector2(0.1, 0.1)
 repeat_size = Vector2(1024, 1024)
 repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax/Parallax2D" unique_id=1721213582]
 texture = ExtResource("2_icttm")
+centered = false
 
 [node name="Parallax2D2" type="Parallax2D" parent="Node2D/Parallax" unique_id=636159378]
-scroll_scale = Vector2(0.25, 0.25)
+scroll_scale = Vector2(0.4, 0.4)
 repeat_size = Vector2(1024, 1024)
 repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax/Parallax2D2" unique_id=477592760]
 texture = ExtResource("3_ubfyf")
+centered = false
 
-[node name="Ship" type="Sprite2D" parent="Node2D" unique_id=2122913095]
+[node name="Parallax2D3" type="Parallax2D" parent="Node2D/Parallax" unique_id=1991711199]
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(1024, 1024)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax/Parallax2D3" unique_id=1503350020]
+texture = ExtResource("3_w2jnn")
+centered = false
+
+[node name="PlayerShip" type="CharacterBody2D" parent="Node2D" unique_id=33594364]
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("4_ekw8u")
+
+[node name="Camera2D" type="Camera2D" parent="Node2D/PlayerShip" unique_id=1042384761]
+position_smoothing_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/PlayerShip" unique_id=2122913095]
 rotation = 1.5707964
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_fl4k8")
 
-[node name="Camera2D" type="Camera2D" parent="Node2D/Ship" unique_id=1042384761]
-rotation = -1.5707964
-zoom = Vector2(0.1, 0.1)
-position_smoothing_enabled = true
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Node2D/PlayerShip" unique_id=1434941917]
+polygon = PackedVector2Array(0, -97, 2, -95, 4, -78, 22, -68, 22, 65, 6, 95, 0, 97, -6, 95, -22, 65, -22, -68, -5, -78, -2, -95)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2125808750]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1752270410]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1752270410 node_paths=PackedStringArray("speed_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("7_w2jnn")
+script = ExtResource("8_ff4ei")
+speed_label = NodePath("HBoxContainer/Control3/VBoxContainer/Label")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1492775451]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=1584072015]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("4_7trdo")
-theme_override_font_sizes/font_size = 24
-text = "Howdy, space cowboy!"
-horizontal_alignment = 1
-vertical_alignment = 1
+alignment = 1
+
+[node name="Control" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=1557687607]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control2" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=970064373]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control3" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer" unique_id=153739840]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control3" unique_id=1804043072]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control3/VBoxContainer" unique_id=171615139]
+layout_mode = 2
+text = "Speed: %f"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1604504798]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/MarginContainer" unique_id=100567340]
+layout_mode = 2
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/MarginContainer/VBoxContainer" unique_id=1843671594]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1492775451]
+layout_mode = 2
+text = "Controls:
+W, S - forward, backward
+A, D - strafe
+Q, E - turn
+F - stop translation
+R - stop rotation"
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=97301476]
+visible = false
+modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_etn2g")

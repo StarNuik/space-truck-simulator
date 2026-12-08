@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf1j6c2jv7f2h"
-path="res://.godot/imported/Space Background(3).png-7f6926f457f4b64561be7f8652cc05fd.ctex"
+uid="uid://ceepohu703kcq"
+path="res://.godot/imported/circle_01.png-6017b550a5fd14afd0bc7f2269605545.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Space Background(3).png"
-dest_files=["res://.godot/imported/Space Background(3).png-7f6926f457f4b64561be7f8652cc05fd.ctex"]
+source_file="res://circle_01.png"
+dest_files=["res://.godot/imported/circle_01.png-6017b550a5fd14afd0bc7f2269605545.ctex"]
 
 [params]
 

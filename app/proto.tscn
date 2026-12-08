@@ -62,37 +62,42 @@ texture = ExtResource("3_lrm5r")
 [node name="Parallax2D" type="Parallax2D" parent="Node2D/Parallax" unique_id=2101398134]
 scroll_scale = Vector2(0.1, 0.1)
 repeat_size = Vector2(1024, 1024)
-repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax/Parallax2D" unique_id=1721213582]
 texture = ExtResource("2_icttm")
 centered = false
 
 [node name="Parallax2D2" type="Parallax2D" parent="Node2D/Parallax" unique_id=636159378]
+visible = false
 scroll_scale = Vector2(0.4, 0.4)
 repeat_size = Vector2(1024, 1024)
-repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax/Parallax2D2" unique_id=477592760]
 texture = ExtResource("3_ubfyf")
 centered = false
 
 [node name="Parallax2D3" type="Parallax2D" parent="Node2D/Parallax" unique_id=1991711199]
+visible = false
 scroll_scale = Vector2(0.15, 0.15)
 repeat_size = Vector2(1024, 1024)
-repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/Parallax/Parallax2D3" unique_id=1503350020]
 texture = ExtResource("3_w2jnn")
 centered = false
 
-[node name="PlayerShip" type="CharacterBody2D" parent="Node2D" unique_id=33594364]
+[node name="PlayerShip" type="RigidBody2D" parent="Node2D" unique_id=1937513053]
 collision_mask = 0
-motion_mode = 1
+gravity_scale = 0.0
 script = ExtResource("4_ekw8u")
+FB_ACCEL = 6.0
+LR_ACCEL = 1.5
+ROT_ACCEL = 360.0
 
 [node name="Camera2D" type="Camera2D" parent="Node2D/PlayerShip" unique_id=1042384761]
+ignore_rotation = false
 position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 0.9
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/PlayerShip" unique_id=2122913095]
 rotation = 1.5707964
@@ -170,8 +175,8 @@ text = "Controls:
 W, S - forward, backward
 A, D - strafe
 Q, E - turn
-F - stop translation
-R - stop rotation"
+tbd(F - stop translation)
+tbd(R - stop rotation)"
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=97301476]
 visible = false

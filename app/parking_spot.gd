@@ -17,10 +17,12 @@ func _physics_process(delta: float) -> void:
 	if bodies.size() != 1:
 		return
 	
-	var vessel = bodies[0] as CharacterBody2D
+	var vessel = bodies[0] as RigidBody2D
 	color = half_correct_color
-	if not vessel.velocity.is_zero_approx():
+	if not vessel.linear_velocity.is_zero_approx():
 		return
+	if not is_zero_approx(vessel.angular_velocity):
+		pass
 	
 	color = correct_color
 	pass
